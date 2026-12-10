@@ -24,6 +24,7 @@ CREATE TABLE Disciplina(
 	Sigla CHAR(10) NOT NULL,
 	Nome VARCHAR(50) NOT NULL,
 	Ementa VARCHAR(50) NOT NULL,
+	Qntd_Aulas INT NOT NULL,
 	Carga_Horaria CHAR(5) NOT NULL,
 
 	CONSTRAINT PK_Disciplina PRIMARY KEY (Sigla)
@@ -73,13 +74,13 @@ SELECT * FROM Telefone_Aluno;
 DELETE FROM Disciplina;
 
 INSERT INTO Disciplina VALUES 
-('DB1432', 'Banco de Dados', 'Sei lá qq é isso', '80:00'),
-('MT35346', 'Matriz', 'Sei lá qq é isso', '60:00'),
-('CS87353', 'C#', 'Sei lá qq é isso', '40:00'),
-('ED7835', 'Estrutura de Dados', 'Sei lá qq é isso', '60:00'),
-('POO5234', 'Programação Orientada a Objetos', 'Sei lá qq é isso', '80:00'),
-('AL7464', 'Algorítmos', 'Sei lá qq é isso', '40:00'),
-('RD3325', 'Redes', 'Sei lá qq é isso', '60:00');
+('DB1432', 'Banco de Dados', 'Sei lá qq é isso', 96, '80:00'),
+('MT35346', 'Matriz', 'Sei lá qq é isso', 72, '60:00'),
+('CS87353', 'C#', 'Sei lá qq é isso', 48, '40:00'),
+('ED7835', 'Estrutura de Dados', 'Sei lá qq é isso', 72, '60:00'),
+('POO5234', 'Programação Orientada a Objetos', 'Sei lá qq é isso', 96, '80:00'),
+('AL7464', 'Algorítmos', 'Sei lá qq é isso', 48, '40:00'),
+('RD3325', 'Redes', 'Sei lá qq é isso', 72, '60:00');
 
 
 SELECT * FROM Disciplina;
