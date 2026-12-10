@@ -1,5 +1,8 @@
 CREATE DATABASE Matricula_Aluno;
 
+ALTER DATABASE Matricula_Aluno
+SET RECURSIVE_TRIGGERS ON;
+
 USE Matricula_Aluno;
 
 CREATE TABLE Aluno(
@@ -29,6 +32,7 @@ CREATE TABLE Disciplina(
 
 	CONSTRAINT PK_Disciplina PRIMARY KEY (Sigla)
 );
+
 
 CREATE TABLE Matricula(
 	RA CHAR(14) NOT NULL,
@@ -109,6 +113,10 @@ INSERT INTO Matricula (RA, Sigla, Ano, semestre) VALUES
 
 SELECT * FROM Matricula
 ORDER BY RA, semestre;
+
+UPDATE Matricula
+SET Faltas = 10, Nota1 = 5, Nota2 = 10
+WHERE RA = '123456789.11-0' AND Sigla = 'DB1432'
 
 SELECT Matricula.RA, Aluno.Nome, Aluno.CPF, Matricula.Ano, Matricula.semestre, Matricula.Situacao as Situacao_Matricula, Disciplina.Sigla, Disciplina.Nome, Disciplina.Carga_Horaria, Matricula.Faltas, Matricula.Nota1, Matricula.Nota2, Matricula.Sub, Matricula.Media_Final
 FROM Matricula JOIN Aluno ON Matricula.RA=Aluno.RA JOIN Disciplina ON Matricula.Sigla=Disciplina.Sigla
