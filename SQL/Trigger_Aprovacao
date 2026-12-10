@@ -1,0 +1,68 @@
+CREATE TRIGGER Verificar_Aprovacao
+ON Matricula
+AFTER UPDATE
+AS
+BEGIN
+
+IF UPDATE(Nota2)
+BEGIN
+
+	UPDATE Matricula
+	SET Media_Final = (Nota1 + Nota2)/2
+	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+
+END
+
+IF UPDATE(Sub)
+BEGIN
+
+	IF INSERTED.Nota1 <= INSERTED.Nota2
+	BEGIN
+	
+	UPDATE Matricula
+	SET Media_Final = (Sub + Nota2)/2
+	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+
+	END
+	ELSE
+	BEGIN
+	
+	UPDATE Matricula
+	SET Media_Final = (Nota1 + Sub)/2
+	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+
+	END
+
+END
+
+IF UPDATE(Media_Final)
+BEGIN
+
+	DECLARE @Qntd_Aulas INT
+	SELECT @Qntd_Aulas = Qntd_Aulas
+	FROM Disciplina
+	WHERE Sigla = INSERTED.Sigla
+
+	IF Matricula.Media_Final < 7 OR INSERTED.Faltas > (@Qntd_Aulas*0.25)
+	BEGIN
+
+		UPDATE Matricula
+		SET Situacao = 'Reprovado'
+		WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+
+		PRINT('Aluno reprovado!')
+	END
+	ELSE
+	BEGIN
+
+		UPDATE Matricula
+		SET Situacao = 'Aprovado'
+		WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+
+		PRINT('Aluno aprovado!')
+	END
+
+
+END
+
+END
