@@ -1,68 +1,96 @@
+
 CREATE TRIGGER Verificar_Aprovacao
 ON Matricula
 AFTER UPDATE
 AS
 BEGIN
 
-IF UPDATE(Nota2)
-BEGIN
+DECLARE 
+	@RA CHAR(14),
+	@Sigla CHAR(10),
+	@Ano INT,
+	@semestre INT,
+	@Situacao VARCHAR(9),
+	@Faltas INT,
+	@Nota1 NUMERIC(4,2),
+	@Nota2 NUMERIC(4,2),
+	@Sub NUMERIC(4,2),
+	@Media_Final NUMERIC(4,2)
 
-	UPDATE Matricula
-	SET Media_Final = (Nota1 + Nota2)/2
-	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
-
-END
-
-IF UPDATE(Sub)
-BEGIN
-
-	IF INSERTED.Nota1 <= INSERTED.Nota2
-	BEGIN
-	
-	UPDATE Matricula
-	SET Media_Final = (Sub + Nota2)/2
-	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
-
-	END
-	ELSE
-	BEGIN
-	
-	UPDATE Matricula
-	SET Media_Final = (Nota1 + Sub)/2
-	WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
-
-	END
-
-END
-
-IF UPDATE(Media_Final)
-BEGIN
+	SELECT
+		@RA = RA,
+		@Sigla = Sigla,
+		@Ano = Ano,
+		@semestre = semestre,
+		@Situacao = Situacao,
+		@Faltas = Faltas,
+		@Nota1 = Nota1,
+		@Nota2 = Nota2,
+		@Sub = Sub,
+		@Media_Final = Media_Final
+	FROM INSERTED
 
 	DECLARE @Qntd_Aulas INT
-	SELECT @Qntd_Aulas = Qntd_Aulas
-	FROM Disciplina
-	WHERE Sigla = INSERTED.Sigla
 
-	IF Matricula.Media_Final < 7 OR INSERTED.Faltas > (@Qntd_Aulas*0.25)
+		SELECT @Qntd_Aulas = Qntd_Aulas
+		FROM Disciplina
+		WHERE Sigla = @Sigla
+
+	IF UPDATE(Nota2)
 	BEGIN
 
 		UPDATE Matricula
-		SET Situacao = 'Reprovado'
-		WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+		SET Media_Final = (Nota1 + Nota2)/2
+		WHERE RA = @RA AND Sigla = @Sigla AND Ano = @Ano AND semestre = @semestre
 
-		PRINT('Aluno reprovado!')
 	END
-	ELSE
+
+	IF UPDATE(Sub)
 	BEGIN
 
+		IF @Nota1 <= @Nota2
+		BEGIN
+	
 		UPDATE Matricula
-		SET Situacao = 'Aprovado'
-		WHERE RA = INSERTED.RA AND Sigla = INSERTED.Sigla AND Ano = INSERTED.Ano AND semestre = INSERTED.semestre
+		SET Media_Final = (Sub + Nota2)/2
+		WHERE RA = @RA AND Sigla = @Sigla AND Ano = @Ano AND semestre = @semestre
 
-		PRINT('Aluno aprovado!')
+		END
+		ELSE
+		BEGIN
+	
+		UPDATE Matricula
+		SET Media_Final = (Nota1 + Sub)/2
+		WHERE RA =@RA AND Sigla = @Sigla AND Ano = @Ano AND semestre = @semestre
+
+		END
+
 	END
 
+	IF UPDATE(Media_Final)
+	BEGIN
 
-END
+
+		IF @Media_Final < 7 OR @Faltas > (@Qntd_Aulas*0.25)
+		BEGIN
+
+			UPDATE Matricula
+			SET Situacao = 'Reprovado'
+			WHERE RA = @RA AND Sigla = @Sigla AND Ano = @Ano AND semestre = @semestre
+
+			PRINT('Aluno reprovado!')
+		END
+		ELSE
+		BEGIN
+
+			UPDATE Matricula
+			SET Situacao = 'Aprovado'
+			WHERE RA = @RA AND Sigla = @Sigla AND Ano = @Ano AND semestre = @semestre
+
+			PRINT('Aluno aprovado!')
+		END
+
+
+	END
 
 END
