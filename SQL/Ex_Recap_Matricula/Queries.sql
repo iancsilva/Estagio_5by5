@@ -5,11 +5,13 @@ EXEC SP_CadastrarAluno @pRA = 12345678,
 						@pNOME = 'Kauet',
 						@pCPF = '09876543211'
 
-EXEC SP_CadastrarAluno @pRA = 9876543,
+EXEC SP_CadastrarAluno @pRA = 1276543,
 						@pNOME = 'Higor',
-						@pCPF = '3455678869',
-						@pTelefone = 1699998877,
+						@pCPF = '1255678869',
+						@pTelefone = '1699998877',
 						@pTipoTelefone = 'Celular'
+
+SELECT * FROM Telefone
 
 EXEC SP_CadastrarDisciplina 'DB', 'Banco de Dados', 'sla', 80;
 

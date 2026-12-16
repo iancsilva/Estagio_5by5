@@ -1,27 +1,33 @@
 USE Ex_Recap_Matricula;
 GO
 
-CREATE PROCEDURE SP_CadastrarAluno
+CREATE OR ALTER PROCEDURE SP_CadastrarAluno
 	@pRA INT,
 	@pNOME VARCHAR(50),
 	@pCPF VARCHAR(11),
-	@pTelefone INT = NULL,
+	@pTelefone CHAR(11) = NULL,
 	@pTipoTelefone VARCHAR(20) = NULL
 AS /* COMO */
 BEGIN
-	INSERT INTO Aluno VALUES(
-		@pRA,
-		@pNOME,
-		@pCPF
-	)
-	IF (@pTelefone IS NOT NULL AND @pTipoTelefone IS NOT NULL)
-	BEGIN
-		INSERT INTO Telefone VALUES (
-			@pTelefone,
-			@pTipoTelefone,
-			@pRA
+
+		IF NOT EXISTS(SELECT 1 FROM Aluno WHERE RA = @pRA AND CPF = @pCPF)
+		BEGIN
+		INSERT INTO Aluno VALUES(
+			@pRA,
+			@pNOME,
+			@pCPF
 		)
-	END
+		END
+
+		IF (@pTelefone IS NOT NULL AND @pTipoTelefone IS NOT NULL AND NOT EXISTS(SELECT 1 FROM Telefone WHERE NUMERO = @pTelefone) AND EXISTS(SELECT 1 FROM Aluno WHERE RA = @pRA))
+		BEGIN
+			INSERT INTO Telefone VALUES (
+				@pTelefone,
+				@pTipoTelefone,
+				@pRA
+			)
+		END
+
 END;
 GO
 

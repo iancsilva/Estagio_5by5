@@ -29,7 +29,7 @@ void CriarContato()
 
 while (true)
 {
-    Console.WriteLine("\n1 - Criar novo contato \n2 - Exibir contatos \n3 - Sair");
+    Console.WriteLine("\n1 - Criar novo contato \n2 - Exibir contatos \n3 - Remover contato \n4 - Sair");
     int opcao = int.Parse(Console.ReadLine());
 
     switch (opcao)
@@ -46,6 +46,18 @@ while (true)
             break;
 
         case 3:
+            Console.WriteLine("Informe o nome do contato que deseja remover: ");
+            string contatoASerRemovido = Console.ReadLine();
+
+            string[] linhas = File.ReadAllLines(filePath);
+            foreach(string linha in linhas)
+            {
+                if(linha.Contains(contatoASerRemovido)) linha.Remove(0);
+            }
+            
+            break;
+
+        case 4:
             Environment.Exit(0);
             break;
 
