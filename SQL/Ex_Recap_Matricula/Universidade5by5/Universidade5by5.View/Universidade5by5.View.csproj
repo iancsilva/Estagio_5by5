@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Universidade5by5.Models\Universidade5by5.Models.csproj" />
     <ProjectReference Include="..\Universidade5by5.Repository\Universidade5by5.Repository.csproj" />
   </ItemGroup>
