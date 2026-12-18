@@ -176,8 +176,7 @@ BEGIN
     IF UPDATE(Media_Final) OR UPDATE(Nota2) OR UPDATE(Sub) OR UPDATE(Faltas)
     BEGIN
 
-        IF @Faltas > (@Carga_Horaria * 0.25)
-            OR (@Media_Final IS NOT NULL AND @Media_Final < 7)
+        IF @Faltas > (@Carga_Horaria * 0.25) OR (@Media_Final IS NOT NULL AND @Media_Final < 7)
         BEGIN
 
             UPDATE DisciplinaMatricula
