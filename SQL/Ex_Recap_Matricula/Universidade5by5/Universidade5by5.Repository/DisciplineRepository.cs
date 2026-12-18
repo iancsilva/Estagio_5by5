@@ -57,8 +57,9 @@ namespace Universidade5by5.Repository
                     string name = reader["NOME"].ToString();
                     string syllabus = reader["EMENTA"].ToString();
                     int workload = Convert.ToInt32(reader["CARGA_HORARIA"]);
+                    string situation = reader["SITUACAO"].ToString();
 
-                    Discipline discipline = new Discipline(sigla, name, syllabus, workload);
+                    Discipline discipline = new Discipline(sigla, name, syllabus, workload, situation);
 
                     disciplines.Add(discipline);
                 }
@@ -94,7 +95,8 @@ namespace Universidade5by5.Repository
                     string name = reader["NOME"].ToString();
                     string syllabus = reader["EMENTA"].ToString();
                     int workload = Convert.ToInt32(reader["CARGA_HORARIA"]);
-                    discipline = new Discipline(sigla, name, syllabus, workload);
+                    string situation = reader["SITUACAO"].ToString();
+                    discipline = new Discipline(sigla, name, syllabus, workload, situation);
                 }
                 
             }
@@ -135,7 +137,7 @@ namespace Universidade5by5.Repository
             return rowsAffected;
         }
 
-        public int UpdateDisciplineBySigla(string SIGLA, string newSigla, string newName, string newSyllabus, int newWorkload)
+        public int UpdateDisciplineBySigla(string SIGLA, string newName, string newSyllabus, int newWorkload)
         {
             int rowsAffected = 0;
 
@@ -143,9 +145,8 @@ namespace Universidade5by5.Repository
             {
                 Connection.Open();
 
-                string query = "UPDATE Disciplina SET SIGLA = @newSIGLA, NOME = @newNOME, EMENTA = @newSyllabus, CARGA_HORARIA = @newWorkload WHERE SIGLA = @SIGLA";
+                string query = "UPDATE Disciplina SET NOME = @newNOME, EMENTA = @newSyllabus, CARGA_HORARIA = @newWorkload WHERE SIGLA = @SIGLA";
                 SqlCommand command = new SqlCommand(query, Connection);
-                command.Parameters.AddWithValue("@newSIGLA", newSigla);
                 command.Parameters.AddWithValue("@newNOME", newName);
                 command.Parameters.AddWithValue("@newSyllabus", newSyllabus);
                 command.Parameters.AddWithValue("@newWorkload", newWorkload);

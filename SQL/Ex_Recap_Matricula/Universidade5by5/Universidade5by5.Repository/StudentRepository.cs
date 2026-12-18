@@ -60,7 +60,8 @@ namespace Universidade5by5.Repository
                     int ra = Convert.ToInt32(reader["RA"]);
                     string name = reader["NOME"].ToString();
                     string cpf = reader["CPF"].ToString();
-                    Student student = new Student(ra, name, cpf);
+                    string situation = reader["SITUACAO"].ToString();
+                    Student student = new Student(ra, name, cpf, situation);
                     students.Add(student);
                 }
             }
@@ -81,7 +82,7 @@ namespace Universidade5by5.Repository
             try
             {
                 Connection.Open();
-                string query = "SELECT A.RA, A.NOME, A.CPF, T.NUMERO, T.TIPO FROM Aluno A LEFT JOIN Telefone T ON A.RA = T.FK_Aluno";
+                string query = "SELECT A.RA, A.NOME, A.CPF, A.SITUACAO, T.NUMERO, T.TIPO FROM Aluno A LEFT JOIN Telefone T ON A.RA = T.FK_Aluno";
                 SqlCommand command = new SqlCommand(query, Connection);
                 SqlDataReader reader = command.ExecuteReader();
                 while (reader.Read())
@@ -89,8 +90,9 @@ namespace Universidade5by5.Repository
                     int ra = Convert.ToInt32(reader["RA"]);
                     string name = reader["NOME"].ToString();
                     string cpf = reader["CPF"].ToString();
+                    string situation = reader["SITUACAO"].ToString();
 
-                    Student student = new Student(ra, name, cpf);
+                    Student student = new Student(ra, name, cpf, situation);
 
                     string number = reader["NUMERO"].ToString();
                     string type = reader["TIPO"].ToString();
@@ -133,7 +135,8 @@ namespace Universidade5by5.Repository
                     int ra = Convert.ToInt32(reader["RA"]);
                     string name = reader["NOME"].ToString();
                     string cpf = reader["CPF"].ToString();
-                    student = new Student(ra, name, cpf);
+                    string situation = reader["SITUACAO"].ToString();
+                    student = new Student(ra, name, cpf, situation);
                 }
                 
             }
@@ -174,7 +177,7 @@ namespace Universidade5by5.Repository
             return rowsAffected;
         }
 
-        public int UpdateStudentByRA(int RAStudentToBeUpdated, int newRa, string newName, string newCpf)
+        public int UpdateStudentByRA(int RAStudentToBeUpdated, string newName, string newCpf)
         {
             int rowsAffected = 0;
 
@@ -182,9 +185,8 @@ namespace Universidade5by5.Repository
             {
                 Connection.Open();
 
-                string query = "UPDATE Aluno SET RA = @newRA, NOME = @newNOME, CPF = @newCPF WHERE RA = @RA";
+                string query = "UPDATE Aluno SET NOME = @newNOME, CPF = @newCPF WHERE RA = @RA";
                 SqlCommand command = new SqlCommand(query, Connection);
-                command.Parameters.AddWithValue("@newRA", newRa);
                 command.Parameters.AddWithValue("@newNOME", newName);
                 command.Parameters.AddWithValue("@newCPF", newCpf);
                 command.Parameters.AddWithValue("@RA", RAStudentToBeUpdated);

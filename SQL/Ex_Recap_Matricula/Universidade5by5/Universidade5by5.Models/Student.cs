@@ -6,13 +6,15 @@
         public int RA { get; set; }
         public string Name { get; set; }
         public string CPF { get; set; }
+        public string? Situation { get; set; }
         public List<Phone> Phones { get; set; } = new List<Phone>();
 
-        public Student(int ra, string name, string cpf)
+        public Student(int ra, string name, string cpf, string? situation = null)
         {
             RA = ra;
             Name = name;
             CPF = cpf;
+            Situation = situation;
         }
 
         public void AddPhone(Phone phone)

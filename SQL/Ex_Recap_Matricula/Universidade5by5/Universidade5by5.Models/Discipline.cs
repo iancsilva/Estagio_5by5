@@ -7,13 +7,15 @@
         public string NOME { get; set; }
         public string EMENTA { get; set; }
         public int CARGA_HORARIA { get; set; }
+        public string? Situation { get; set; }
 
-        public Discipline(string sigla, string name, string syllabus, int workload)
+        public Discipline(string sigla, string name, string syllabus, int workload, string? situation = null)
         {
             SIGLA = sigla;
             NOME = name;
             EMENTA = syllabus;
             CARGA_HORARIA = workload;
+            Situation = situation;
         }
 
     }
