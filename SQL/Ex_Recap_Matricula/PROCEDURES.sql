@@ -12,7 +12,7 @@ BEGIN
 
 		IF NOT EXISTS(SELECT 1 FROM Aluno WHERE RA = @pRA AND CPF = @pCPF)
 		BEGIN
-		INSERT INTO Aluno VALUES(
+		INSERT INTO Aluno (RA, NOME, CPF)VALUES(
 			@pRA,
 			@pNOME,
 			@pCPF
@@ -31,7 +31,7 @@ BEGIN
 END;
 GO
 
-CREATE PROCEDURE SP_CadastrarDisciplina
+CREATE OR ALTER PROCEDURE SP_CadastrarDisciplina
 	@pSIGLA CHAR(2),
 	@pNOME VARCHAR(20),
 	@pEMENTA VARCHAR(20),
@@ -39,19 +39,31 @@ CREATE PROCEDURE SP_CadastrarDisciplina
 AS
 BEGIN
 
-	INSERT INTO Disciplina VALUES(@pSIGLA, @pNOME, @pEMENTA, @pCARGA_HORARIA)
+	INSERT INTO Disciplina (SIGLA, NOME, EMENTA, CARGA_HORARIA) VALUES(@pSIGLA, @pNOME, @pEMENTA, @pCARGA_HORARIA)
 
 END;
 GO
 
-CREATE PROCEDURE SP_CadastrarMatricula
+CREATE OR ALTER PROCEDURE SP_CadastrarMatricula
 	@pANO INT,
 	@pSEMESTRE INT,
-	@FK_Aluno INT,
-	@pSTATUS CHAR(1) = 'A'
+	@FK_Aluno INT
 AS
 BEGIN
 
-	INSERT INTO Matricula (ANO, SEMESTRE, FK_Aluno, [STATUS]) VALUES (@pANO, @pSEMESTRE, @FK_Aluno, @pSTATUS)
+	INSERT INTO Matricula (ANO, SEMESTRE, FK_Aluno) VALUES (@pANO, @pSEMESTRE, @FK_Aluno)
 
 END;
+GO
+
+CREATE OR ALTER PROCEDURE SP_CadastrarDisciplinaMatricula
+    @pFK_Disciplina CHAR(2),
+    @pFK_Matricula INT
+AS
+BEGIN
+
+    INSERT INTO DisciplinaMatricula (FK_Disciplina, FK_Matricula)
+    VALUES (@pFK_Disciplina, @pFK_Matricula);
+
+END;
+GO
